@@ -6,7 +6,7 @@ import { createAuth, HttpError, assertObject, clearSessionCookie } from './auth.
 import { publicUser } from './database.mjs';
 
 const loopback = new Set(['127.0.0.1','localhost','::1']);
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.woff2':'font/woff2' };
+const mime = { '.mp4':'video/mp4', '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.woff2':'font/woff2' };
 
 export function validateConfig(input = {}) {
   const config = { host:'127.0.0.1', port:3000, secureCookies:false, allowRemote:false, ...input };
@@ -168,6 +168,21 @@ export async function createHttpServer({ db, runtime, publicDir, mapProvider, co
       try { actual = await realpath(file); info = await stat(actual); }
       catch { throw new HttpError(404, 'NOT_FOUND', '파일을 찾을 수 없습니다.'); }
       if (!actual.startsWith(root + sep) || !info.isFile()) throw new HttpError(404, 'NOT_FOUND', '파일을 찾을 수 없습니다.');
+      if (extension === '.mp4') {
+        res.setHeader('Accept-Ranges', 'bytes');
+        const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+        if (range && req.method === 'GET') {
+          const start = Number(range[1]);
+          const end = Math.min(info.size - 1, range[2] ? Number(range[2]) : info.size - 1);
+          if (start > end) {
+            res.writeHead(416, { 'Content-Range': 'bytes */' + info.size });
+            return res.end();
+          }
+          res.writeHead(206, { 'Content-Type': mime[extension], 'Cache-Control': 'no-store',
+            'Content-Length': end - start + 1, 'Content-Range': 'bytes ' + start + '-' + end + '/' + info.size });
+          return createReadStream(actual, { start, end }).on('error', () => res.destroy()).pipe(res);
+        }
+      }
       res.writeHead(200, { 'Content-Type':mime[extension], 'Content-Length':info.size, 'Cache-Control':'no-store' });
       if (req.method === 'HEAD') return res.end();
       createReadStream(actual).on('error', () => res.destroy()).pipe(res);

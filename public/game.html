@@ -19,7 +19,8 @@
 <main class="shell"><div class="pagehead"><h1>작전 지휘소</h1><ol class="route" id="route" aria-label="사계절 작전 진행"></ol></div>
 <div class="layout"><section class="bay" id="bay" aria-label="게임 화면"><div class="panelhead"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path d="m7 10 3 2 5-5"/></svg><h2>전장 화면</h2><span class="spacer"></span><span class="panelid" id="screenState">대기 중</span><button class="frameButton" id="pause" aria-label="일시정지" title="일시정지 (P)" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h3v16H7zm7 0h3v16h-3z" fill="currentColor" stroke="none"/></svg></button><button class="frameButton" id="full" aria-label="전장 전체 화면" title="전체 화면"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 <div class="screen"><canvas id="arena" width="1280" height="720" tabindex="0" aria-label="전차 게임 전장. 빈 땅을 왼쪽 클릭하면 이동하고, 적이나 적 시설을 왼쪽 클릭하면 공격합니다. 키보드로는 방향키로 이동하고 스페이스 키로 공격합니다."></canvas>
-<div class="cover" id="cover"><div class="coverInner"><div class="coverKicker">사계절 전차 작전</div><div class="wordStack" role="img" aria-label="T-27"><strong class="t27-title">T-27</strong></div><p class="coverdesc">전차 1대로 출격하고 정비소에서 동료를 최대 2대까지 구매하세요.</p><button class="action" id="start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> 작전 시작</button></div></div>
+<div class="cover" id="cover"><div class="coverInner"><div class="coverKicker">사계절 전차 작전</div><div class="wordStack" role="img" aria-label="T-27"><strong class="t27-title">T-27</strong></div><p class="coverdesc">전차 1대로 출격하고 정비소에서 동료를 최대 2대까지 구매하세요.</p><button class="action" id="start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> 작전 시작</button>
+<button type="button" class="plain" id="watchCharacter" aria-haspopup="dialog" style="margin:6px auto">▶ 캐릭터보기</button></div></div>
 <div class="hud" id="hud" hidden><span id="combatStage"></span><span id="combatUnit"></span><span id="combatMoney">0원</span><span class="skillReady" id="combatSkill"></span><span class="flightState" id="combatFlight" hidden>비행 중 · 피격 면역</span><span class="smokeState" id="combatSmoke" hidden>연막 은폐 중</span></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="veil" class="veil" hidden><div class="messageBox"><h2 id="veilTitle"></h2><p id="veilText"></p><button id="again" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> <span>작전 계속</span></button></div></div></div>
@@ -67,6 +68,11 @@
 
 
 
+<dialog id="characterMovie" aria-label="캐릭터 변신 영상" style="width:min(900px,94vw);padding:0">
+<div class="dialogHead"><h2>캐릭터 변신 · 1~10단계</h2><span class="spacer"></span><form method="dialog"><button class="plain">닫기</button></form></div>
+<video controls playsinline preload="none" style="display:block;width:100%;max-height:72vh;background:black" src="/assets/game/evolution.mp4"></video>
+</dialog>
+<script src="/assets/game/movie.js"></script>
 <script src="/assets/api.js"></script>
 <script src="/assets/account-bar.js"></script>
 <script src="/assets/game/icons.js"></script>
