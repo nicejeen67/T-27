@@ -1,0 +1,87 @@
+{
+  "name": "최종 트랜스포머형 로봇",
+  "photo": "./assets/characters/form-09/photo.webp",
+  "width": 337,
+  "height": 387,
+  "anchor": [
+    0.51899,
+    0.56789
+  ],
+  "muzzle": [
+    0.14873,
+    0.52661
+  ],
+  "arms": [
+    {
+      "image": "./assets/characters/form-09/arms-0-image.webp",
+      "pivot": [
+        0.11709,
+        0.35596
+      ],
+      "tip": [
+        0.14873,
+        0.52936
+      ]
+    },
+    {
+      "image": "./assets/characters/form-09/arms-1-image.webp",
+      "pivot": [
+        0.79114,
+        0.38073
+      ],
+      "tip": [
+        0.94304,
+        0.55963
+      ]
+    }
+  ],
+  "body": "./assets/characters/form-09/body.webp",
+  "legs": [
+    {
+      "hip": [
+        0.58861,
+        0.44954
+      ],
+      "knee": [
+        0.72785,
+        0.51009
+      ],
+      "ankle": [
+        0.75316,
+        0.77706
+      ],
+      "toe": [
+        0.95886,
+        0.84862
+      ],
+      "near": false,
+      "thigh": "./assets/characters/form-09/legs-0-thigh.webp",
+      "shin": "./assets/characters/form-09/legs-0-shin.webp",
+      "foot": "./assets/characters/form-09/legs-0-foot.webp"
+    },
+    {
+      "hip": [
+        0.43038,
+        0.41927
+      ],
+      "knee": [
+        0.32595,
+        0.60642
+      ],
+      "ankle": [
+        0.1519,
+        0.86239
+      ],
+      "toe": [
+        0.12025,
+        0.96422
+      ],
+      "near": true,
+      "thigh": "./assets/characters/form-09/legs-1-thigh.webp",
+      "shin": "./assets/characters/form-09/legs-1-shin.webp",
+      "foot": "./assets/characters/form-09/legs-1-foot.webp"
+    }
+  ],
+  "walkingBody": "./assets/characters/form-09/walkingBody.webp",
+  "bust": "./assets/characters/form-09/bust.webp"
+}

@@ -1,6 +1,4 @@
-import fs from 'node:fs';
-const source=JSON.parse(fs.readFileSync(new URL('./character-geometry.json',import.meta.url),'utf8'));
-const storedMasks=JSON.parse(fs.readFileSync(new URL('./character-masks.json',import.meta.url),'utf8'));
+const [source,storedMasks]=await Promise.all(['character-geometry.json','character-masks.json'].map(file=>fetch(new URL(file,import.meta.url)).then(r=>r.json())));
 const TAU=Math.PI*2;
 const formHeights=[42,62,68,73,77],formWidths=[85,90,85,79,91],punchReaches=[0,0,39,41,43];
 const strideLengths=[0,49,53,59,62];
@@ -14,7 +12,7 @@ function photoAsset(level){
  }
  return photoForms.get(index);
 }
-const decode=m=>m?{...m,alpha:Buffer.from(m.alpha,'base64')}:null;
+const decode=m=>m?{...m,alpha:Uint8Array.from(atob(m.alpha),c=>c.charCodeAt(0))}:null;
 const baseMasks=storedMasks.base.map(entry=>({mask:decode(entry.mask),modern:decode(entry.modern)}));
 const kitMasks=new Map(storedMasks.kits.map(entry=>[entry.key,decode(entry)]));
   function readLevel(value) {

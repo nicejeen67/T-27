@@ -1,0 +1,87 @@
+{
+  "name": "차세대 휴머노이드",
+  "photo": "./assets/characters/form-07/photo.webp",
+  "width": 283,
+  "height": 381,
+  "anchor": [
+    0.54271,
+    0.58116
+  ],
+  "muzzle": [
+    0.23367,
+    0.54757
+  ],
+  "arms": [
+    {
+      "image": "./assets/characters/form-07/arms-0-image.webp",
+      "pivot": [
+        0.20729,
+        0.34328
+      ],
+      "tip": [
+        0.22236,
+        0.54757
+      ]
+    },
+    {
+      "image": "./assets/characters/form-07/arms-1-image.webp",
+      "pivot": [
+        0.8103,
+        0.37966
+      ],
+      "tip": [
+        0.92714,
+        0.60075
+      ]
+    }
+  ],
+  "body": "./assets/characters/form-07/body.webp",
+  "legs": [
+    {
+      "hip": [
+        0.47487,
+        0.43004
+      ],
+      "knee": [
+        0.30151,
+        0.64272
+      ],
+      "ankle": [
+        0.10553,
+        0.8722
+      ],
+      "toe": [
+        0.11683,
+        0.96455
+      ],
+      "near": false,
+      "thigh": "./assets/characters/form-07/legs-0-thigh.webp",
+      "shin": "./assets/characters/form-07/legs-0-shin.webp",
+      "foot": "./assets/characters/form-07/legs-0-foot.webp"
+    },
+    {
+      "hip": [
+        0.50879,
+        0.42164
+      ],
+      "knee": [
+        0.71985,
+        0.53358
+      ],
+      "ankle": [
+        0.76884,
+        0.79944
+      ],
+      "toe": [
+        0.94975,
+        0.85821
+      ],
+      "near": true,
+      "thigh": "./assets/characters/form-07/legs-1-thigh.webp",
+      "shin": "./assets/characters/form-07/legs-1-shin.webp",
+      "foot": "./assets/characters/form-07/legs-1-foot.webp"
+    }
+  ],
+  "walkingBody": "./assets/characters/form-07/walkingBody.webp",
+  "bust": "./assets/characters/form-07/bust.webp"
+}
