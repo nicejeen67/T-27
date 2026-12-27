@@ -10,7 +10,7 @@ export function createGameRuntime({db,maps,autoTick=true}){
     const game={userId,campaignId,engine:null,events:[],eventId:0,sequence:0,revision:previous?.revision||0,
       updatedAt:previous?.updatedAt||null,completedStages:previous?.summary.completedStages||[],lastSeen:performance.now(),lastSaved:performance.now(),
       active:true,dirty:false,reasons:new Set(),error:null};
-    game.canTestFields=false;
+    game.canTestFields=db.getUserById(userId)?.username==='sin1717'&&db.getUserById(userId)?.role==='admin';
     game.engine=createEngine({maps:map.fields,campaign:map.campaign,onEvent(type,data){
       game.events.push({id:++game.eventId,type,data});if(game.events.length>80)game.events.shift();
       if(['pickup','purchase','upgrade','stage','wave','clear','won','lost'].includes(type)){
