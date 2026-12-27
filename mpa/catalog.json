@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "initialStageId": "stage-01",
+  "stages": [
+    {
+      "id": "stage-01",
+      "number": 1,
+      "name": "사계절 작전",
+      "status": "ready",
+      "description": "봄·여름·가을·겨울, 계절마다 3개의 전장",
+      "nextStageId": "stage-02",
+      "manifest": "stage-01/manifest.json"
+    },
+    {
+      "id": "stage-02",
+      "number": 2,
+      "name": "사막 전투",
+      "status": "planned",
+      "description": "사막 지역에서 펼쳐질 다음 작전. 전장 데이터는 추후 제작합니다.",
+      "nextStageId": "stage-03",
+      "plannedEnvironment": [
+        "사막 지형"
+      ],
+      "manifest": "stage-02/manifest.json"
+    },
+    {
+      "id": "stage-03",
+      "number": 3,
+      "name": "열대 전투",
+      "status": "planned",
+      "description": "야자수, 호수, 현지 전통 주거지가 있는 더운 지역. 전장 데이터는 추후 제작합니다.",
+      "nextStageId": null,
+      "plannedEnvironment": [
+        "야자수",
+        "호수",
+        "현지 전통 주거지",
+        "더운 기후"
+      ],
+      "manifest": "stage-03/manifest.json"
+    }
+  ]
+}

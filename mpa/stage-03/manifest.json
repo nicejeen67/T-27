@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "stage-03",
+  "number": 3,
+  "name": "열대 전투",
+  "status": "planned",
+  "description": "야자수, 호수, 현지 전통 주거지가 있는 더운 지역. 전장 데이터는 추후 제작합니다.",
+  "nextStageId": null,
+  "fields": [],
+  "plannedEnvironment": [
+    "야자수",
+    "호수",
+    "현지 전통 주거지",
+    "더운 기후"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "stage-01",
+  "number": 1,
+  "name": "사계절 작전",
+  "status": "ready",
+  "description": "봄·여름·가을·겨울, 계절마다 3개의 전장",
+  "nextStageId": "stage-02",
+  "fields": [
+    {
+      "id": 0,
+      "file": "field-01.json",
+      "name": "새싹 마을 외곽",
+      "season": "봄",
+      "theme": "rural"
+    },
+    {
+      "id": 1,
+      "file": "field-02.json",
+      "name": "봄빛 구도심",
+      "season": "봄",
+      "theme": "urban"
+    },
+    {
+      "id": 2,
+      "file": "field-03.json",
+      "name": "산벚꽃 보급로",
+      "season": "봄",
+      "theme": "mountain"
+    },
+    {
+      "id": 3,
+      "file": "field-04.json",
+      "name": "여름 농촌 교차로",
+      "season": "여름",
+      "theme": "rural"
+    },
+    {
+      "id": 4,
+      "file": "field-05.json",
+      "name": "철강 공업지대",
+      "season": "여름",
+      "theme": "industrial"
+    },
+    {
+      "id": 5,
+      "file": "field-06.json",
+      "name": "강변 시가지",
+      "season": "여름",
+      "theme": "urban"
+    },
+    {
+      "id": 6,
+      "file": "field-07.json",
+      "name": "단풍 산악 고개",
+      "season": "가을",
+      "theme": "mountain"
+    },
+    {
+      "id": 7,
+      "file": "field-08.json",
+      "name": "폐허 중앙대로",
+      "season": "가을",
+      "theme": "urban"
+    },
+    {
+      "id": 8,
+      "file": "field-09.json",
+      "name": "산기슭 생산단지",
+      "season": "가을",
+      "theme": "industrial"
+    },
+    {
+      "id": 9,
+      "file": "field-10.json",
+      "name": "눈 덮인 농촌",
+      "season": "겨울",
+      "theme": "rural"
+    },
+    {
+      "id": 10,
+      "file": "field-11.json",
+      "name": "빙하 산악 협로",
+      "season": "겨울",
+      "theme": "mountain"
+    },
+    {
+      "id": 11,
+      "file": "field-12.json",
+      "name": "설원 산업 사령부",
+      "season": "겨울",
+      "theme": "industrial"
+    }
+  ]
+}

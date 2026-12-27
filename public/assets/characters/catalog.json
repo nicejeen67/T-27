@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "forms": [
+    {
+      "rank": 1,
+      "level": 1.0,
+      "name": "일반 궤도 전차",
+      "baseForm": 1,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-01/photo.webp",
+          "bust": "/assets/characters/form-01/bust.webp"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-01/photo.webp",
+          "bust": "/assets/characters/form-01/bust.webp"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-01/photo.webp",
+          "bust": "/assets/characters/form-01/bust.webp"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-01/photo.webp",
+          "bust": "/assets/characters/form-01/bust.webp"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "level": 1.5,
+      "name": "현대식 전차",
+      "baseForm": 1,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-02/role-0-photo.png",
+          "bust": "/assets/characters/form-02/role-0-bust.png"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-02/role-0-photo.png",
+          "bust": "/assets/characters/form-02/role-0-bust.png"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-02/role-0-photo.png",
+          "bust": "/assets/characters/form-02/role-0-bust.png"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-02/role-0-photo.png",
+          "bust": "/assets/characters/form-02/role-0-bust.png"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "level": 2.0,
+      "name": "2족 보행 전차",
+      "baseForm": 3,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-03/photo.webp",
+          "bust": "/assets/characters/form-03/bust.webp"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-03/photo.webp",
+          "bust": "/assets/characters/form-03/bust.webp"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-03/photo.webp",
+          "bust": "/assets/characters/form-03/bust.webp"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-03/photo.webp",
+          "bust": "/assets/characters/form-03/bust.webp"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "level": 2.5,
+      "name": "중장 보행 전차",
+      "baseForm": 3,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-04/role-0-photo.png",
+          "bust": "/assets/characters/form-04/role-0-bust.png"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-04/role-1-photo.png",
+          "bust": "/assets/characters/form-04/role-1-bust.png"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-04/role-2-photo.png",
+          "bust": "/assets/characters/form-04/role-2-bust.png"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-04/role-3-photo.png",
+          "bust": "/assets/characters/form-04/role-3-bust.png"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "level": 3.0,
+      "name": "돌격형 로봇",
+      "baseForm": 5,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-05/photo.webp",
+          "bust": "/assets/characters/form-05/bust.webp"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-05/photo.webp",
+          "bust": "/assets/characters/form-05/bust.webp"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-05/photo.webp",
+          "bust": "/assets/characters/form-05/bust.webp"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-05/photo.webp",
+          "bust": "/assets/characters/form-05/bust.webp"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "level": 3.5,
+      "name": "방패 돌격 로봇",
+      "baseForm": 5,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-06/role-0-photo.png",
+          "bust": "/assets/characters/form-06/role-0-bust.png"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-06/role-1-photo.png",
+          "bust": "/assets/characters/form-06/role-1-bust.png"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-06/role-2-photo.png",
+          "bust": "/assets/characters/form-06/role-2-bust.png"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-06/role-3-photo.png",
+          "bust": "/assets/characters/form-06/role-3-bust.png"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "level": 4.0,
+      "name": "차세대 휴머노이드",
+      "baseForm": 7,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-07/photo.webp",
+          "bust": "/assets/characters/form-07/bust.webp"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-07/photo.webp",
+          "bust": "/assets/characters/form-07/bust.webp"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-07/photo.webp",
+          "bust": "/assets/characters/form-07/bust.webp"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-07/photo.webp",
+          "bust": "/assets/characters/form-07/bust.webp"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "level": 4.5,
+      "name": "가변익 휴머노이드",
+      "baseForm": 7,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-08/role-0-photo.png",
+          "bust": "/assets/characters/form-08/role-0-bust.png"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-08/role-1-photo.png",
+          "bust": "/assets/characters/form-08/role-1-bust.png"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-08/role-2-photo.png",
+          "bust": "/assets/characters/form-08/role-2-bust.png"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-08/role-3-photo.png",
+          "bust": "/assets/characters/form-08/role-3-bust.png"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "level": 5.0,
+      "name": "트랜스포머형 로봇",
+      "baseForm": 9,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-09/photo.webp",
+          "bust": "/assets/characters/form-09/bust.webp"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-09/photo.webp",
+          "bust": "/assets/characters/form-09/bust.webp"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-09/photo.webp",
+          "bust": "/assets/characters/form-09/bust.webp"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-09/photo.webp",
+          "bust": "/assets/characters/form-09/bust.webp"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "level": 5.5,
+      "name": "비행형 트랜스포머",
+      "baseForm": 9,
+      "roles": [
+        {
+          "role": 0,
+          "photo": "/assets/characters/form-10/role-0-photo.png",
+          "bust": "/assets/characters/form-10/role-0-bust.png"
+        },
+        {
+          "role": 1,
+          "photo": "/assets/characters/form-10/role-1-photo.png",
+          "bust": "/assets/characters/form-10/role-1-bust.png"
+        },
+        {
+          "role": 2,
+          "photo": "/assets/characters/form-10/role-2-photo.png",
+          "bust": "/assets/characters/form-10/role-2-bust.png"
+        },
+        {
+          "role": 3,
+          "photo": "/assets/characters/form-10/role-3-photo.png",
+          "bust": "/assets/characters/form-10/role-3-bust.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "stage-02",
+  "number": 2,
+  "name": "사막 전투",
+  "status": "planned",
+  "description": "사막 지역에서 펼쳐질 다음 작전. 전장 데이터는 추후 제작합니다.",
+  "nextStageId": "stage-03",
+  "fields": [],
+  "plannedEnvironment": [
+    "사막 지형"
+  ]
+}

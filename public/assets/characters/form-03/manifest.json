@@ -1,0 +1,77 @@
+{
+  "name": "2족 보행 전차",
+  "photo": "/assets/characters/form-03/photo.webp",
+  "width": 578,
+  "height": 386,
+  "anchor": [
+    0.3059,
+    0.48346
+  ],
+  "muzzle": [
+    0.98219,
+    0.0671
+  ],
+  "arms": [],
+  "barrel": "/assets/characters/form-03/barrel.webp",
+  "barrelPivot": [
+    0.51413,
+    0.15533
+  ],
+  "secondaryMuzzle": [
+    0.0516,
+    0.16912
+  ],
+  "machineMuzzle": [
+    0.0516,
+    0.16912
+  ],
+  "body": "/assets/characters/form-03/body.webp",
+  "legs": [
+    {
+      "hip": [
+        0.4957,
+        0.47518
+      ],
+      "knee": [
+        0.48096,
+        0.68199
+      ],
+      "ankle": [
+        0.55467,
+        0.78676
+      ],
+      "toe": [
+        0.61548,
+        0.83915
+      ],
+      "near": false,
+      "thigh": "/assets/characters/form-03/legs-0-thigh.webp",
+      "shin": "/assets/characters/form-03/legs-0-shin.webp",
+      "foot": "/assets/characters/form-03/legs-0-foot.webp"
+    },
+    {
+      "hip": [
+        0.2672,
+        0.45037
+      ],
+      "knee": [
+        0.19717,
+        0.67371
+      ],
+      "ankle": [
+        0.14742,
+        0.85294
+      ],
+      "toe": [
+        0.12346,
+        0.96048
+      ],
+      "near": true,
+      "thigh": "/assets/characters/form-03/legs-1-thigh.webp",
+      "shin": "/assets/characters/form-03/legs-1-shin.webp",
+      "foot": "/assets/characters/form-03/legs-1-foot.webp"
+    }
+  ],
+  "walkingBody": "/assets/characters/form-03/walkingBody.webp",
+  "bust": "/assets/characters/form-03/bust.webp"
+}

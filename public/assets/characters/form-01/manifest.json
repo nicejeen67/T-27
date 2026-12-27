@@ -1,0 +1,23 @@
+{
+  "name": "일반 궤도 전차",
+  "photo": "/assets/characters/form-01/photo.webp",
+  "width": 667,
+  "height": 287,
+  "anchor": [
+    0.43024,
+    0.56188
+  ],
+  "muzzle": [
+    0.98935,
+    0.17203
+  ],
+  "arms": [],
+  "barrel": "/assets/characters/form-01/barrel.webp",
+  "barrelPivot": [
+    0.59798,
+    0.25
+  ],
+  "body": "/assets/characters/form-01/body.webp",
+  "bust": "/assets/characters/form-01/bust.webp",
+  "modernBody": "/assets/characters/form-01/modernBody.webp"
+}
