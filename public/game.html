@@ -151,8 +151,10 @@
 <script src="/assets/game/bootstrap.js" defer></script>
 <script>
 (()=>{
- const phone=navigator.userAgentData?.mobile ?? /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)
- if(!phone || !navigator.maxTouchPoints)return
+ const agent=navigator.userAgent
+ const phone=navigator.userAgentData?.mobile || /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(agent)
+ const smallTouch=!/Windows NT|CrOS/.test(agent) && navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<=600
+ if(!phone && !smallTouch)return
  document.documentElement.dataset.phone='true'
  document.getElementById('phoneStyles').media='all'
  document.querySelector('meta[name="viewport"]').content+=', viewport-fit=cover'
