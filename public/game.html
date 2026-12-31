@@ -2,12 +2,55 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>T-27 · 사계절 전차 작전</title>
 <link rel="stylesheet" href="/assets/game/game.css">
 <link rel="stylesheet" href="/assets/account-bar.css">
 <link rel="stylesheet" href="/assets/game/overlay.css">
+<style>
+@media (any-pointer:coarse){
+ :root{--edge:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));--foot:max(5px,env(safe-area-inset-bottom));--key:clamp(40px,12dvh,56px);--pad:max(5px,env(safe-area-inset-top))}
+ button,#arena{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .panelhead{max-width:calc(100vw - 2 * var(--edge));overflow-x:auto;pointer-events:auto;z-index:12}
+ .panelhead button{min-width:34px;height:34px;flex-shrink:0;white-space:nowrap}
+ #full:after{content:"가로 전체화면";margin-left:4px}
+ :fullscreen #full:after{content:"종료"}
+ .brief{left:var(--edge)}
+ .brief .mapgroup{right:var(--edge)}
+ #touch.on{display:flex;left:var(--edge);right:var(--edge);width:auto;bottom:var(--foot);padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
+ #touch>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:min(39vw,260px)}
+ #touch button{height:var(--key);min-width:0;padding:0 2px;border:1px solid #acccb580;border-radius:11px;background:#10251fea;font:bold 13px system-ui;color:#fff}
+ #touchFire{background:#f6bf58;color:#211906}
+ #touch button:active:enabled{background:#fff1b0;color:#12221d}
+ body:has(#touch.on){--bottom:calc(var(--key) + var(--foot) + 8px)}
+ #accountBar:popover-open{flex-wrap:wrap;max-height:70dvh;overflow:auto}
+ @media (orientation:portrait){
+  #touch>div{width:47%}
+  .coverInner:after{content:"휴대폰을 가로로 돌려 플레이하세요";display:block;margin-top:10px;font-size:12px;color:#ffdf95}
+ }
+ @media (orientation:landscape){
+  .brief,.brief .mapgroup{top:calc(var(--pad) + 48px)}
+  .brief .mission,.brief .readout,#statusPanel,.brief .mapgroup{zoom:1;width:min(26vw,180px);padding:4px 6px}
+  .brief{gap:3px}
+  #statusPanel{left:var(--edge);bottom:var(--bottom);grid-template-columns:36px 1fr;gap:4px}
+  #statusPanel .statusPortrait{height:40px}
+  .brief .mission h3{font-size:12px;margin:0}
+  body:not(.expanded) .mission :is(p,.eyebrow){display:none}
+  body:not(:has(.waiting)) section.squad{bottom:var(--bottom);zoom:1}
+  .expanded .brief{max-height:45dvh;overflow:auto;pointer-events:auto}
+  body.expanded #statusPanel,.expanded .abilityPanel{max-height:30dvh;overflow:auto;pointer-events:auto}
+  .cover .coverInner{max-height:calc(100dvh - 125px);overflow:auto}
+  #bay.waiting .cover{padding:52px var(--edge) 68px}
+  .cover .wordStack .t27-title{font-size:clamp(32px,12dvh,66px)}
+  @media(max-height:360px){
+   body:not(.expanded) .readout .xpdetail,.cover .coverdesc{display:none}
+   .brief .mission,.brief .readout{width:156px}
+   .brief .mapgroup{width:134px}
+  }
+ }
+}
+</style>
 </head>
 <body>
 <noscript><div class="noscript">이 게임을 실행하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
@@ -77,4 +120,29 @@
 <script src="/assets/account-bar.js"></script>
 <script src="/assets/game/icons.js"></script>
 <script src="/assets/game/bootstrap.js" defer></script>
+<script>
+/* Keep the map, squad, and dialogs outside #bay visible in fullscreen. */
+document.getElementById('full').addEventListener('click',async event=>{
+ if(!matchMedia('(any-pointer:coarse)').matches)return
+ event.stopImmediatePropagation()
+ const root=document.documentElement
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())
+   return
+  }
+  await (root.requestFullscreen?root.requestFullscreen():root.webkitRequestFullscreen())
+  await screen.orientation.lock('landscape')
+ }catch{
+  if(innerHeight>innerWidth){
+   const note=document.createElement('div')
+   note.setAttribute('role','status')
+   note.className='toast'
+   note.textContent='휴대폰을 가로로 돌려주세요'
+   document.body.append(note)
+   setTimeout(()=>note.remove(),3500)
+  }
+ }
+},true)
+</script>
 </body></html>
