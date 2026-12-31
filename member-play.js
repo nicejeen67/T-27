@@ -51,7 +51,7 @@ try{
  show('회원 기록 불러옴');
  button.onclick=async()=>{try{await IronAPI.post('/api/game/save')}catch(e){show(e.message)}};
  document.querySelector('#exitGame').onclick=async()=>{
-  try{await window.Game?.pause();await IronAPI.post('/api/game/save');leaving=true;await T27('logout');location.replace('./')}
+  try{await window.Game?.pause();await IronAPI.post('/api/game/save');leaving=true;location.replace('/eareal-play/games/index.html')}
   catch(e){leaving=false;show(e.message)}
  };
  const script=document.createElement('script');script.src='./assets/game/bootstrap.js';document.body.append(script);
@@ -59,6 +59,6 @@ try{
  addEventListener('pagehide',()=>{if(!leaving&&connected)runtime.disconnectUser(id)});
  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }catch(e){
- const p=document.createElement('p'),a=document.createElement('a');p.textContent=e.message;a.href='./';a.textContent='로그인 화면으로 돌아가기';
+ const p=document.createElement('p'),a=document.createElement('a');p.textContent=e.message;a.href='/eareal-play/games/index.html';a.textContent='게임 목록으로 돌아가기';
  document.body.replaceChildren(p,a);document.body.hidden=false;
 }
