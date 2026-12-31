@@ -81,7 +81,7 @@
   const obstacleCell=160,navigationCell=32;
   const navCols=Math.ceil(W/navigationCell),navRows=Math.ceil(H/navigationCell);
   let displayTime=0, shake=0, lastTime=0;
-  const cameraZoom=1.25;
+  const cameraZoom=1.25 * (document.documentElement.dataset.phone === 'true' ? 1.5 : 1);
   const clock = () => state?.time || 0;
 
 
