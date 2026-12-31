@@ -467,11 +467,14 @@
   }
   function dialogActive(){return !!document.querySelector('dialog[open]');}
   const pause=()=>{pressed.clear();pendingPointer=null;return safeAction({type:'pause'});};
+  document.getElementById('touchCoins')?.addEventListener('click',()=>{
+    if(state?.status==='playing'&&!dialogActive())safeAction({type:'collectCoins'});
+  });
   function press(event){
     if(state?.status!=='playing')return;
-    const p=pointerPosition(event),touch=event.pointerType==='touch';
-    if(event.button===0&&!touch){event.preventDefault();canvas.focus({preventScroll:true});orderAt(p);}
-    else if((event.button===2||touch&&event.button===0)&&firePointer===null){
+    const p=pointerPosition(event);
+    if(event.button===0){event.preventDefault();canvas.focus({preventScroll:true});orderAt(p);}
+    else if(event.button===2&&firePointer===null){
       event.preventDefault();firePointer=event.pointerId;mouseFiring=true;pointerSend(p,true);
       try{canvas.setPointerCapture(event.pointerId);}catch{}
     }
