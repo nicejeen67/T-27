@@ -80,9 +80,6 @@
 }
 @media not all and (any-pointer:coarse){#touchCoins{display:none}}
 </style>
-<link rel="manifest" href="./t27.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body hidden>
 <noscript><div class="noscript">이 게임을 실행하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
@@ -168,16 +165,7 @@
    try{
     if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'})
     else await root.webkitRequestFullscreen()
-   }catch{
-    const note=document.createElement('div')
-    note.className='toast'
-    note.setAttribute('role','status')
-    note.style.pointerEvents='none'
-    note.textContent='주소창 없이 플레이하려면 홈 화면에 추가한 뒤 아이콘으로 실행하세요.'
-    document.body.append(note)
-    setTimeout(()=>note.remove(),4500)
-    return
-   }
+   }catch{return}
   }
   try{await screen.orientation.lock('landscape')}catch{}
  }
