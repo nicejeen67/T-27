@@ -166,20 +166,33 @@
  const root=document.documentElement
  const full=()=>document.fullscreenElement||document.webkitFullscreenElement
  const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
+ let automatic=true, pending=false, retryAt=0
  async function enterBattleScreen(){
-  if(!full()&&!installed()){
-   try{
-    if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'})
-    else await root.webkitRequestFullscreen()
-   }catch{return}
-  }
-  try{await screen.orientation.lock('landscape')}catch{}
+  if(pending||full()||installed())return
+  pending=true
+  try{
+   if(root.requestFullscreen){
+    try{await root.requestFullscreen({navigationUI:'hide'})}
+    catch(error){if(error.name!=='TypeError')throw error;await root.requestFullscreen()}
+   }else if(root.webkitRequestFullscreen)await root.webkitRequestFullscreen()
+   else return
+   try{await screen.orientation.lock('landscape')}catch{}
+  }catch{retryAt=Date.now()+5000}
+  finally{pending=false}
  }
- // Use the original tap before the game starts its asynchronous work.
- document.getElementById('start').addEventListener('click',enterBattleScreen,true)
+ // Touch activation is available on pointerup. Do not swallow the gameplay input.
+ document.addEventListener('pointerup',event=>{
+  if(!automatic||Date.now()<retryAt||!event.target.closest('#arena,#touch'))return
+  enterBattleScreen()
+ },true)
+ document.addEventListener('click',event=>{
+  if(event.target.closest('#start'))automatic=true
+  if(automatic&&event.target.closest('#start,#again,#pause,#leaveShop,#leaveRestRoom'))enterBattleScreen()
+ },true)
  document.getElementById('full').addEventListener('click',async event=>{
   event.stopImmediatePropagation()
-  if(!full())return enterBattleScreen()
+  automatic=!full()
+  if(automatic)return enterBattleScreen()
   try{await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())}catch{}
  },true)
 })()
