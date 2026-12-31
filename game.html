@@ -80,6 +80,9 @@
 }
 @media not all and (any-pointer:coarse){#touchCoins{display:none}}
 </style>
+<link rel="manifest" href="./t27.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body hidden>
 <noscript><div class="noscript">이 게임을 실행하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
@@ -157,29 +160,34 @@
   if(key.textContent==='Z')key.textContent='Z / 코인 버튼'
   else key.textContent=key.textContent.replace('왼쪽 클릭','탭 / 클릭')
  }
- /* Keep the map, squad, and dialogs outside #bay visible in fullscreen. */
-document.getElementById('full').addEventListener('click',async event=>{
- if(!matchMedia('(any-pointer:coarse)').matches)return
- event.stopImmediatePropagation()
  const root=document.documentElement
- try{
-  if(document.fullscreenElement||document.webkitFullscreenElement){
-   await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())
-   return
+ const full=()=>document.fullscreenElement||document.webkitFullscreenElement
+ const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
+ async function enterBattleScreen(){
+  if(!full()&&!installed()){
+   try{
+    if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'})
+    else await root.webkitRequestFullscreen()
+   }catch{
+    const note=document.createElement('div')
+    note.className='toast'
+    note.setAttribute('role','status')
+    note.style.pointerEvents='none'
+    note.textContent='주소창 없이 플레이하려면 홈 화면에 추가한 뒤 아이콘으로 실행하세요.'
+    document.body.append(note)
+    setTimeout(()=>note.remove(),4500)
+    return
+   }
   }
-  await (root.requestFullscreen?root.requestFullscreen():root.webkitRequestFullscreen())
-  await screen.orientation.lock('landscape')
- }catch{
-  if(innerHeight>innerWidth){
-   const note=document.createElement('div')
-   note.setAttribute('role','status')
-   note.className='toast'
-   note.textContent='휴대폰을 가로로 돌려주세요'
-   document.body.append(note)
-   setTimeout(()=>note.remove(),3500)
-  }
+  try{await screen.orientation.lock('landscape')}catch{}
  }
-},true)
+ // Use the original tap before the game starts its asynchronous work.
+ document.getElementById('start').addEventListener('click',enterBattleScreen,true)
+ document.getElementById('full').addEventListener('click',async event=>{
+  event.stopImmediatePropagation()
+  if(!full())return enterBattleScreen()
+  try{await (document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())}catch{}
+ },true)
 })()
 </script>
 </body></html>
