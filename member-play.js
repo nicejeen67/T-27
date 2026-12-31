@@ -50,10 +50,30 @@ try{
  };
  show('회원 기록 불러옴');
  button.onclick=async()=>{try{await IronAPI.post('/api/game/save')}catch(e){show(e.message)}};
- document.querySelector('#exitGame').onclick=async()=>{
-  try{await window.Game?.pause();await IronAPI.post('/api/game/save');leaving=true;location.replace('/eareal-play/games/index.html')}
-  catch(e){leaving=false;show(e.message)}
- };
+ const exits=[...document.querySelectorAll('[data-exit]')];
+ const notice=document.querySelector('#exitNotice');
+ let exiting=false;
+ async function exitToDeck(){
+  if(exiting)return;
+  exiting=true;
+  notice.hidden=true;
+  for(const el of exits){el.disabled=true;el.textContent='저장 중…'}
+  try{
+   if(connected){
+    await window.Game?.pause();
+    await IronAPI.post('/api/game/save');
+    await flush();
+   }
+   leaving=true;
+   location.replace('/eareal-play/games/index.html');
+  }catch(e){
+   exiting=false;leaving=false;
+   for(const el of exits){el.disabled=false;el.textContent='게임 종료'}
+   notice.textContent='저장 실패 · '+e.message;
+   notice.hidden=false;show(notice.textContent);
+  }
+ }
+ exits.forEach(el=>el.onclick=exitToDeck);
  const script=document.createElement('script');script.src='./assets/game/bootstrap.js';document.body.append(script);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&connected&&!leaving)runtime.save(id)});
  addEventListener('pagehide',()=>{if(!leaving&&connected)runtime.disconnectUser(id)});
