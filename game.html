@@ -81,10 +81,19 @@
 @media not all and (any-pointer:coarse){#touchCoins{display:none}}
 </style>
 <style>
-.panelhead #exitBattle,#exitResult{background:#772e2a;color:#fff6ed;border:1px solid #dd8871;border-radius:7px;white-space:nowrap;font-weight:700;cursor:pointer;pointer-events:auto}
-.panelhead #exitBattle{order:-1;flex:none;position:sticky;left:0;z-index:2;padding:0 10px;min-height:30px}
-#exitResult{display:block;margin:12px auto 0;padding:10px 24px;font-size:14px}
-.panelhead #exitBattle:hover,#exitResult:hover{background:#a54336}
+#exitBattle{background:#772e2a;color:#fff6ed;border:1px solid #dd8871;border-radius:7px;white-space:nowrap;font-weight:700;cursor:pointer;pointer-events:auto}
+#exitBattle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:38;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;height:44px;min-width:110px;font:700 15px/1 system-ui,sans-serif;box-shadow:0 3px 14px #0006;touch-action:manipulation}
+#exitBattle:before{content:"";width:14px;height:14px;background:linear-gradient(45deg,transparent 43%,currentColor 44% 56%,transparent 57%),linear-gradient(-45deg,transparent 43%,currentColor 44% 56%,transparent 57%)}
+body .abilityPanel{bottom:calc(var(--bottom) + 68px)}
+body:has(#touch.on) #exitBattle{bottom:var(--foot,6px);right:var(--edge,8px);height:38px;min-width:86px;padding:0 10px;font-size:13px}
+body:has(#touch.on) #touch.on>div:last-child{position:relative;bottom:45px}
+body:has(#touch.on) #touch.on{pointer-events:none}
+body:has(#touch.on) #touch.on button{pointer-events:auto}
+body:has(#touch.on) .abilityPanel{bottom:calc(var(--bottom) + 65px)}
+@media(max-width:600px){#exitBattle{min-width:90px;height:38px;font-size:13px;padding:0 10px}}
+
+
+#exitBattle:hover{background:#a54336}
 [data-exit]:disabled{opacity:.7;cursor:wait}
 #exitNotice{position:fixed;inset:auto 50% 16%;transform:translateX(50%);width:max-content;max-width:90vw;background:#3a1c18;color:#fff4db;border:1px solid #d88971;padding:12px 18px;border-radius:10px;z-index:9999;pointer-events:none}
 </style></head>
@@ -94,14 +103,14 @@
 <div class="brand" aria-label="T-27"><span class="emblem"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M4 11h3V8h4V5h4v3h6v2h-6v2h3v2h3v4h-2v2H4v-2H2v-4h2z"/><path fill="#ffd05a" d="M5 15h2v2H5zm4 0h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg></span><strong>T-27</strong></div><span class="subtitle">전차 분대 아케이드</span>
 <span class="spacer"></span><span class="live"><i></i>로컬 플레이</span>
 <div class="toolbar"><label class="soundVolume" for="soundVolume">음량 <input id="soundVolume" type="range" min="0" max="100" value="65" aria-label="게임 효과음 크기"></label><button id="audio" class="iconButton" aria-label="효과음 끄기" title="효과음 끄기"></button><button id="help" class="plain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2m-12 3h9"/></svg><span>조작법</span></button></div>
-</div></header><div id="accountBar" class="iron-accountbar"><strong id="playerName">계정 확인 중</strong><span id="webSave" role="status">게임 준비 중…</span><button class="account-control" id="manualSave" disabled>지금 저장</button><button class="account-control" id="exitGame" data-exit>저장 후 게임 종료</button></div>
+</div></header><div id="accountBar" class="iron-accountbar"><strong id="playerName">계정 확인 중</strong><span id="webSave" role="status">게임 준비 중…</span><button class="account-control" id="manualSave" disabled>지금 저장</button></div>
 <main class="shell"><div class="pagehead"><h1>작전 지휘소</h1><ol class="route" id="route" aria-label="사계절 작전 진행"></ol></div>
-<div class="layout"><section class="bay" id="bay" aria-label="게임 화면"><div class="panelhead"><button type="button" id="exitBattle" data-exit title="저장 후 PLAYDECK으로 돌아가기">게임 종료</button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path d="m7 10 3 2 5-5"/></svg><h2>전장 화면</h2><span class="spacer"></span><span class="panelid" id="screenState">대기 중</span><button class="frameButton" id="pause" aria-label="일시정지" title="일시정지 (P)" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h3v16H7zm7 0h3v16h-3z" fill="currentColor" stroke="none"/></svg></button><button class="frameButton" id="full" aria-label="전장 전체 화면" title="전체 화면"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class="layout"><section class="bay" id="bay" aria-label="게임 화면"><div class="panelhead"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path d="m7 10 3 2 5-5"/></svg><h2>전장 화면</h2><span class="spacer"></span><span class="panelid" id="screenState">대기 중</span><button class="frameButton" id="pause" aria-label="일시정지" title="일시정지 (P)" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h3v16H7zm7 0h3v16h-3z" fill="currentColor" stroke="none"/></svg></button><button class="frameButton" id="full" aria-label="전장 전체 화면" title="전체 화면"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 <div class="screen"><canvas id="arena" width="1280" height="720" tabindex="0" aria-label="전차 게임 전장. 빈 땅을 왼쪽 클릭하면 이동하고, 적이나 적 시설을 왼쪽 클릭하면 공격합니다. 키보드로는 방향키로 이동하고 스페이스 키로 공격합니다."></canvas>
 <div class="cover" id="cover"><div class="coverInner"><div class="coverKicker">사계절 전차 작전</div><div class="wordStack" role="img" aria-label="T-27"><strong class="t27-title">T-27</strong></div><p class="coverdesc">전차 1대로 출격하고 정비소에서 동료를 최대 2대까지 구매하세요.</p><button class="action" id="start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> 작전 시작</button></div></div>
 <div class="hud" id="hud" hidden><span id="combatStage"></span><span id="combatUnit"></span><span id="combatMoney">0원</span><span class="skillReady" id="combatSkill"></span><span class="flightState" id="combatFlight" hidden>비행 중 · 피격 면역</span><span class="smokeState" id="combatSmoke" hidden>연막 은폐 중</span></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<div id="veil" class="veil" hidden><div class="messageBox"><h2 id="veilTitle"></h2><p id="veilText"></p><button id="again" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> <span>작전 계속</span></button><button type="button" id="exitResult" data-exit>게임 종료</button></div></div></div>
+<div id="veil" class="veil" hidden><div class="messageBox"><h2 id="veilTitle"></h2><p id="veilText"></p><button id="again" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M4 2v20l17-10z"/></svg> <span>작전 계속</span></button></div></div></div>
 <div id="touch" class="touchbar" aria-label="터치 조작"><div><button data-key="left" aria-label="왼쪽">◀</button><button data-key="up" aria-label="위">▲</button><button data-key="down" aria-label="아래">▼</button><button data-key="right" aria-label="오른쪽">▶</button></div><div><button id="touchFire">공격</button><button id="touchSkill">특수</button><button id="touchFlight">비행</button><button id="touchSmoke">연막</button></div></div>
 <div class="statusPanel" id="statusPanel" aria-label="조종 캐릭터 상태">
  <button id="openGallery" class="statusPortrait" title="1~10단계 변신 도감 열기" aria-label="1~10단계 변신 도감 열기"><img id="statusPhoto" alt=""><span>변신 도감 ↗</span></button>
@@ -149,7 +158,8 @@
 
 
 <script src="./assets/game/icons.js"></script>
-<output id="exitNotice" role="alert" hidden></output><script src="./playdeck.js?v=1"></script><script type="module" src="./member-play.js?v=deckExit2"></script>
+<button type="button" id="exitBattle" data-exit title="저장 후 PLAYDECK으로 돌아가기">게임 종료</button>
+<output id="exitNotice" role="alert" hidden></output><script src="./playdeck.js?v=1"></script><script type="module" src="./member-play.js?v=corner3"></script>
 <script>
 (()=>{
  const agent=navigator.userAgent

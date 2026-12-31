@@ -65,7 +65,11 @@ try{
     await flush();
    }
    leaving=true;
-   location.replace('/eareal-play/games/index.html');
+   if(sessionStorage.getItem('playdeck.gameWindow')==='1'){
+ sessionStorage.removeItem('playdeck.gameWindow');
+ window.close();
+ setTimeout(()=>location.replace('/eareal-play/games/index.html'),250);
+}else location.replace('/eareal-play/games/index.html');
   }catch(e){
    exiting=false;leaving=false;
    for(const el of exits){el.disabled=false;el.textContent='게임 종료'}
