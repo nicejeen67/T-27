@@ -32,7 +32,8 @@
   const handWeapons = ['오른손 포탄','오른손 속사포','오른손 방어포','오른손 지원포'];
   // Field-clear rewards follow the four seasons.
   const clearRewards = [100,125,550,175];
-  const characterScale = .75;
+  const baseScale = .75;
+  const characterScale = baseScale * (document.documentElement.dataset.phone === 'true' ? 1.5 : 1);
   const allyBodyRadius = 17*characterScale;
   const fistRadius = 4*characterScale;
   const punchDuration = .31;
@@ -45,7 +46,7 @@
       rangedWeapon:robot?handWeapons[role]:tankWeapons[role]});
   }));
   function formStats(role,level) {return loadouts[role]?.[formIndex(level)];}
-  const bodySize = {tank:18*characterScale,infantry:9*characterScale,drone:13*characterScale,mine:12,turret:28,depot:35,airfield:40,hq:42};
+  const bodySize = {tank:18*characterScale,infantry:9*baseScale,drone:13*baseScale,mine:12,turret:28,depot:35,airfield:40,hq:42};
   const siteFootprints={turret:[34,29],depot:[45,32],airfield:[55,37],hq:[53,38]};
   const reward = {tank:48,infantry:21,drone:27,mine:17,turret:135,depot:155,airfield:170,hq:240};
   const cashDrops={tank:1000,infantry:1000,drone:1000,mine:1000,turret:5000,depot:10000,airfield:10000,hq:10000},coinRadius=8;
@@ -119,7 +120,7 @@
     if(s.hit>0){ctx.globalAlpha=s.hit/.16*.64;ellipse(s.x,s.y,bodySize[s.type],bodySize[s.type]*.75,'#ffcf8e',false,2);ctx.globalAlpha=1;}
   }
   function enemyHeadHeight(e){
-    return (e.type==='tank'?(enemyForm(e)>1?44:26):18)*characterScale;
+    return e.type==='tank'?(enemyForm(e)>1?44:26)*characterScale:18*baseScale;
   }
   function drawEnemy(e,t) {
     const reinforced=e.tier>1,rigged=reinforced||e.airborne,y=screenY(e);
@@ -127,8 +128,8 @@
       {enemy:true,level:enemyForm(e),airborne:e.airborne,winged:e.airborne,robot:enemyForm(e)>=3,scale:rigged?hostileRigScale:.90*characterScale,hand:e.hand,flash:e.flash,t,
        aimLift:e.aimLift,shotRecoil:e.shotRecoil,
        moving:e.moving,gaitDistance:e.gaitDistance,gaitWeight:e.gaitWeight,moveX:e.moveX,moveY:e.moveY,hit:e.hit});
-    else if(e.type==='infantry')Art.infantry(ctx,e.x,e.y,e.angle,t+e.stride,e,characterScale);
-    else if(e.type==='drone')Art.drone(ctx,e.x,e.y,e.aim,t+e.stride,e.tier,characterScale);
+    else if(e.type==='infantry')Art.infantry(ctx,e.x,e.y,e.angle,t+e.stride,e,baseScale);
+    else if(e.type==='drone')Art.drone(ctx,e.x,e.y,e.aim,t+e.stride,e.tier,baseScale);
     else Art.mine(ctx,e.x,e.y,t+e.stride);
     const head=enemyHeadHeight(e);
     if(reinforced){
