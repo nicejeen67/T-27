@@ -472,9 +472,9 @@
   });
   function press(event){
     if(state?.status!=='playing')return;
-    const p=pointerPosition(event);
-    if(event.button===0){event.preventDefault();canvas.focus({preventScroll:true});orderAt(p);}
-    else if(event.button===2&&firePointer===null){
+    const p=pointerPosition(event),touchFire=event.pointerType==='touch'&&document.documentElement.dataset.phone!=='true';
+    if(event.button===0&&!touchFire){event.preventDefault();canvas.focus({preventScroll:true});orderAt(p);}
+    else if((event.button===2||touchFire&&event.button===0)&&firePointer===null){
       event.preventDefault();firePointer=event.pointerId;mouseFiring=true;pointerSend(p,true);
       try{canvas.setPointerCapture(event.pointerId);}catch{}
     }
